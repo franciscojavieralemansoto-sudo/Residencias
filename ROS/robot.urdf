@@ -1,0 +1,318 @@
+<?xml version="1.0"?>
+
+<robot name="robot_6dof">
+
+  <!-- ===================================================== -->
+  <!-- BASE                                                   -->
+  <!-- ===================================================== -->
+
+  <link name="base_link">
+
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+
+      <material name="gris">
+        <color rgba="0.6 0.6 0.6 1"/>
+      </material>
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 1 - GIRO DE BASE                                -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_1" type="revolute">
+
+    <parent link="base_link"/>
+    <child link="link_1"/>
+
+    <!-- Altura del eje 1 -->
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+
+    <!-- Giro alrededor de Z -->
+    <axis xyz="0 0 1"/>
+
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 1 - COLUMNA                                       -->
+  <!-- ===================================================== -->
+
+  <link name="link_1">
+
+    <visual>
+
+      <!-- Centro de la columna -->
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+
+      <geometry>
+        <cylinder radius="0.03" length="0.05"/>
+      </geometry>
+
+      <material name="azul">
+        <color rgba="0 0 1 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 2 - HOMBRO                                      -->
+  <!-- 0 grados = brazo vertical                             -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_2" type="revolute">
+
+    <parent link="link_1"/>
+    <child link="link_2"/>
+
+    <!-- Parte superior de la columna -->
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+
+    <!-- Giro del hombro -->
+    <axis xyz="0 1 0"/>
+
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 2 - BRAZO PRINCIPAL                              -->
+  <!-- ===================================================== -->
+
+  <link name="link_2">
+
+    <visual>
+
+      <!--
+        El brazo está vertical cuando joint_2 = 0.
+        Longitud provisional = 0.25 m.
+      -->
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.04 0.04 0.18"/>
+      </geometry>
+
+      <material name="rojo">
+        <color rgba="1 0 0 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 3 - CODO                                       -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_3" type="revolute">
+
+    <parent link="link_2"/>
+    <child link="link_3"/>
+
+    <!--
+      El extremo de link_2 está a 0.25 m
+      por encima de joint_2.
+    -->
+    <origin xyz="0 0 0.18" rpy="0 0 0"/>
+
+    <!-- Mismo tipo de movimiento que joint_2 -->
+    <axis xyz="0 1 0"/>
+
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 3 - ANTEBRAZO                                    -->
+  <!-- ===================================================== -->
+
+  <link name="link_3">
+
+    <visual>
+
+      <!-- Longitud provisional = 0.25 m -->
+      <origin xyz="0 0 0.055" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.04 0.04 0.11"/>
+      </geometry>
+
+      <material name="verde">
+        <color rgba="0 1 0 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 4 - MUÑECA 1                                   -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_4" type="revolute">
+
+    <parent link="link_3"/>
+    <child link="link_4"/>
+
+    <!-- Extremo de link_3 -->
+    <origin xyz="0 0 0.11" rpy="0 0 0"/>
+
+    <!-- Mismo tipo que joint_2 -->
+    <axis xyz="0 1 0"/>
+
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 4 - MUÑECA                                       -->
+  <!-- ===================================================== -->
+
+  <link name="link_4">
+
+    <visual>
+
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.04 0.04 0.08"/>
+      </geometry>
+
+      <material name="amarillo">
+        <color rgba="1 1 0 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 5 - GIRO DE MUÑECA                              -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_5" type="revolute">
+
+    <parent link="link_4"/>
+    <child link="link_5"/>
+
+    <!-- Extremo de link_4 -->
+    <origin xyz="-0.03 0 0.08" rpy="0 0 0"/>
+
+    <!-- Giro como joint_1 -->
+    <axis xyz="0 0 1"/>
+
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 5 - SOPORTE DE GIRO                              -->
+  <!-- ===================================================== -->
+
+  <link name="link_5">
+
+    <visual>
+
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.03 0.03 0.07"/>
+      </geometry>
+
+      <material name="magenta">
+        <color rgba="1 0 1 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+  <!-- ===================================================== -->
+  <!-- JOINT 6 - ÚLTIMO EJE                                  -->
+  <!-- ===================================================== -->
+
+  <joint name="joint_6" type="revolute">
+
+    <parent link="link_5"/>
+    <child link="link_6"/>
+
+    <!-- Extremo de link_5 -->
+    <origin xyz="0 0 0.07" rpy="0 0 0"/>
+
+    <!-- Mismo movimiento que joint_2 -->
+    <axis xyz="0 1 0"/>
+
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="10"
+      velocity="1"/>
+
+  </joint>
+
+
+  <!-- ===================================================== -->
+  <!-- LINK 6 - EFECTOR FINAL                                -->
+  <!-- ===================================================== -->
+
+  <link name="link_6">
+
+    <visual>
+
+      <origin xyz="0 0 0.055" rpy="0 0 0"/>
+
+      <geometry>
+        <box size="0.03 0.03 0.11"/>
+      </geometry>
+
+      <material name="naranja">
+        <color rgba="1 0.5 0 1"/>
+      </material>
+
+    </visual>
+
+  </link>
+
+
+</robot>
