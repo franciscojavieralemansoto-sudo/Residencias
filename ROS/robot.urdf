@@ -231,7 +231,7 @@
     <child link="link_5"/>
 
     <!-- Extremo de link_4 -->
-    <origin xyz="-0.03 0 0.08" rpy="0 0 0"/>
+    <origin xyz="0.03 0 0.08" rpy="0 0 0"/>
 
     <!-- Giro como joint_1 -->
     <axis xyz="0 0 1"/>

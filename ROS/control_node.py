@@ -41,7 +41,7 @@ class ControlRobot(Node):
 
         # Límites de movimiento en radianes
         self.limites_min = [
-            -1.57,
+            -3.14,
             -1.57,
             -1.57,
             -1.57,
@@ -50,7 +50,7 @@ class ControlRobot(Node):
         ]
 
         self.limites_max = [
-             1.57,
+             3.14,
              1.57,
              1.57,
              1.57,
